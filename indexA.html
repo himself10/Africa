@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>África ❤️ Una Oportunidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+--color-primario:#ff4d6d;
+--color-secundario:#ff8fab;
+--color-terciario:#ffc2d1;
+--color-fondo-claro:#fff0f6;
+--color-fondo-oscuro:#0f0f1a;
+--color-texto-claro:#ffffff;
+--color-texto-oscuro:#2b2d42;
+--gradiente-principal:linear-gradient(135deg,#ff4d6d,#ff8fab);
+--sombra-grande:0 25px 70px rgba(0,0,0,0.25);
+--sombra-media:0 15px 40px rgba(0,0,0,0.2);
+--radio-grande:30px;
+--radio-medio:20px;
+--transicion-suave:all 0.6s ease;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--color-fondo-claro);
+color:var(--color-texto-oscuro);
+overflow-x:hidden;
+transition:background 1s ease,color 1s ease;
+}
+
+@media (prefers-color-scheme: dark){
+body{
+background:var(--color-fondo-oscuro);
+color:var(--color-texto-claro);
+}
+.section-card{
+background:#1c1c2e;
+color:var(--color-texto-claro);
+}
+}
+
+/* PANTALLA INICIAL */
+#pantalla-inicial{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:var(--gradiente-principal);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:var(--color-texto-claro);
+z-index:9999;
+transition:opacity 1s ease,visibility 1s ease;
+padding:40px;
+}
+
+#pantalla-inicial h1{
+font-family:'Great Vibes',cursive;
+font-size:3.5rem;
+margin-bottom:20px;
+animation:latido-inicial 2s infinite;
+}
+
+#pantalla-inicial p{
+max-width:600px;
+margin-bottom:30px;
+font-size:1.1rem;
+}
+
+.boton-principal{
+padding:18px 50px;
+border:none;
+border-radius:50px;
+background:white;
+color:var(--color-primario);
+font-weight:600;
+font-size:1rem;
+cursor:pointer;
+transition:var(--transicion-suave);
+box-shadow:var(--sombra-media);
+}
+
+.boton-principal:hover{
+transform:scale(1.1);
+}
+
+@keyframes latido-inicial{
+0%,100%{transform:scale(1);} 
+50%{transform:scale(1.08);} 
+}
+
+/* ESTRELLAS */
+.fondo-estrellas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+}
+
+.estrella{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation:brillo 3s infinite alternate;
+}
+
+@keyframes brillo{
+from{opacity:0.2;} 
+to{opacity:1;} 
+}
+
+header{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+#titulo-maquina{
+font-family:'Great Vibes',cursive;
+font-size:4rem;
+color:var(--color-primario);
+border-right:3px solid var(--color-primario);
+white-space:nowrap;
+overflow:hidden;
+animation:cursor 1s infinite;
+}
+
+@keyframes cursor{
+50%{border-color:transparent;}
+}
+
+.gif-container{
+width:340px;
+height:340px;
+border-radius:50%;
+overflow:hidden;
+border:10px solid white;
+box-shadow:var(--sombra-grande);
+margin:40px 0;
+animation:latido-gif 2.5s infinite;
+}
+
+@keyframes latido-gif{
+0%,100%{transform:scale(1);} 
+50%{transform:scale(1.07);} 
+}
+
+.descripcion-inicial{
+max-width:850px;
+font-size:1.2rem;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+.section{
+padding:120px 20px;
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+}
+
+.section-card{
+background:white;
+padding:70px;
+border-radius:var(--radio-grande);
+box-shadow:var(--sombra-grande);
+max-width:1000px;
+margin:40px 0;
+opacity:0;
+transform:translateY(80px);
+transition:1s ease;
+}
+
+.section-card.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+.section-card h2{
+font-size:2.6rem;
+margin-bottom:30px;
+color:var(--color-primario);
+}
+
+.section-card p{
+font-size:1.15rem;
+margin-bottom:20px;
+line-height:1.9;
+}
+
+.boton-romantico{
+padding:18px 45px;
+border:none;
+border-radius:50px;
+background:var(--gradiente-principal);
+color:white;
+font-weight:600;
+font-size:1rem;
+cursor:pointer;
+transition:var(--transicion-suave);
+box-shadow:var(--sombra-media);
+}
+
+.boton-romantico:hover{
+transform:scale(1.1);
+}
+
+.control-musica{
+position:fixed;
+bottom:25px;
+right:25px;
+z-index:1000;
+}
+
+footer{
+background:#111;
+color:white;
+padding:80px 20px;
+text-align:center;
+font-size:1rem;
+}
+
+.corazon{
+position:fixed;
+width:22px;
+height:22px;
+background:var(--color-primario);
+transform:rotate(45deg);
+animation:flotar 7s linear forwards;
+}
+
+.corazon::before,
+.corazon::after{
+content:"";
+position:absolute;
+width:22px;
+height:22px;
+background:var(--color-primario);
+border-radius:50%;
+}
+
+.corazon::before{
+top:-11px;
+left:0;
+}
+
+.corazon::after{
+left:-11px;
+top:0;
+}
+
+@keyframes flotar{
+0%{
+transform:translateY(0) rotate(45deg);
+opacity:1;
+}
+100%{
+transform:translateY(-130vh) rotate(45deg);
+opacity:0;
+}
+}
+
+@media(max-width:768px){
+#titulo-maquina{
+font-size:2.6rem;
+}
+.section-card{
+padding:40px;
+}
+.gif-container{
+width:230px;
+height:230px;
+}
+.descripcion-inicial{
+font-size:1rem;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div id="pantalla-inicial">
+<h1>África 💌</h1>
+<p>Hay algo que llevo tiempo queriendo decirte. No es algo improvisado. Es algo que nace desde dentro.</p>
+<button class="boton-principal" onclick="abrirExperiencia()">Abrir carta</button>
+</div>
+
+<div class="fondo-estrellas" id="fondo-estrellas"></div>
+
+<header>
+<h1 id="titulo-maquina"></h1>
+<div class="gif-container">
+<iframe src="https://giphy.com/embed/JGNmo9nBmmy8U" frameborder="0" allowfullscreen style="width:100%;height:100%;"></iframe>
+</div>
+<p class="descripcion-inicial">
+Sé que no hablamos mucho todavía. Sé que nuestras conversaciones han sido pocas. 
+Pero incluso en esos pequeños momentos he sentido algo distinto. 
+Algo que me hace querer conocerte más. Algo que me impulsa a escribirte esto.
+</p>
+<button class="boton-romantico" onclick="irSeccion()">Sigue leyendo ❤️</button>
+</header>
+
+<section class="section">
+<div class="section-card">
+<h2>Me Gustas Por Completo</h2>
+<p>Me gusta todo de ti, África. No es solo una cosa concreta. Es tu forma de ser. Es tu sonrisa. Es tu mirada. Es tu manera de expresarte. Es la energía que transmites sin darte cuenta.</p>
+<p>Me gustan los pequeños detalles que quizá tú ni valoras. Me gusta cómo hablas. Me gusta cómo piensas. Me gusta cómo eres.</p>
+<p>No es algo superficial. Es algo que siento cuando pienso en ti y en lo que podría crecer si nos damos la oportunidad.</p>
+</div>
+
+<div class="section-card">
+<h2>No Quiero Quedarme Con La Duda</h2>
+<p>No quiero que esto se quede en silencio. No quiero quedarme con la duda de qué habría pasado si me hubiese atrevido a decirte lo que siento.</p>
+<p>Prefiero intentarlo. Prefiero arriesgarme. Prefiero decirte que quiero conocerte más, hablar más seguido, que nuestras conversaciones no sean casualidad sino elección.</p>
+<p>No quiero forzar nada. Solo quiero que nos demos la oportunidad de descubrir si podemos construir algo bonito.</p>
+</div>
+
+<div class="section-card">
+<h2>Dame Una Oportunidad</h2>
+<p>No prometo perfección. Prometo sinceridad. Prometo respeto. Prometo que si me das la oportunidad, voy a demostrarte con hechos que mis palabras son reales.</p>
+<p>Quiero escucharte más. Quiero saber cómo estás cada día. Quiero que hablar contigo sea parte natural de mi rutina.</p>
+<p>Si decides intentarlo conmigo, prometo que no te voy a defraudar.</p>
+<button class="boton-romantico" onclick="respuestaFinal()">Intentémoslo 💖</button>
+<p id="mensaje-final" style="margin-top:30px;font-weight:600;color:var(--color-primario);"></p>
+</div>
+</section>
+
+<div class="control-musica">
+<button class="boton-romantico" onclick="toggleMusica()" id="btnMusica">Reproducir música 🎵</button>
+<audio id="musica" src="lo-que-pide.mp3"></audio>
+</div>
+
+<footer>
+<p>Hecho con todo mi cariño para ti, África ❤️</p>
+</footer>
+
+<script>
+
+/* EFECTO MAQUINA DE ESCRIBIR */
+const textoTitulo = "África ❤️";
+let indice = 0;
+function escribirTitulo(){
+if(indice < textoTitulo.length){
+document.getElementById("titulo-maquina").innerHTML += textoTitulo.charAt(indice);
+indice++;
+setTimeout(escribirTitulo,150);
+}
+}
+
+window.onload = escribirTitulo;
+
+/* ABRIR EXPERIENCIA */
+function abrirExperiencia(){
+let pantalla = document.getElementById("pantalla-inicial");
+pantalla.style.opacity = "0";
+pantalla.style.visibility = "hidden";
+}
+
+function irSeccion(){
+document.querySelector('.section').scrollIntoView({behavior:'smooth'});
+}
+
+/* MUSICA CON FADE */
+function toggleMusica(){
+let audio = document.getElementById('musica');
+let boton = document.getElementById('btnMusica');
+if(audio.paused){
+audio.volume = 0;
+audio.play();
+boton.textContent = 'Pausar música ⏸️';
+let fade = setInterval(function(){
+if(audio.volume < 1){
+audio.volume += 0.05;
+}else{
+clearInterval(fade);
+}
+},200);
+}else{
+audio.pause();
+boton.textContent = 'Reproducir música 🎵';
+}
+}
+
+/* RESPUESTA FINAL */
+function respuestaFinal(){
+document.getElementById('mensaje-final').textContent = "Gracias por darme la oportunidad. Prometo cuidar esto y dar lo mejor de mí cada día 💖";
+explosionCorazones();
+}
+
+function explosionCorazones(){
+for(let i=0;i<100;i++){
+let corazon = document.createElement('div');
+corazon.classList.add('corazon');
+corazon.style.left = Math.random()*100 + 'vw';
+corazon.style.top = '100vh';
+document.body.appendChild(corazon);
+setTimeout(function(){
+corazon.remove();
+},7000);
+}
+}
+
+/* ESTRELLAS DINAMICAS */
+for(let i=0;i<200;i++){
+let estrella = document.createElement('div');
+estrella.classList.add('estrella');
+estrella.style.left = Math.random()*100 + 'vw';
+estrella.style.top = Math.random()*100 + 'vh';
+document.getElementById('fondo-estrellas').appendChild(estrella);
+}
+
+/* REVELAR TARJETAS */
+function revelarTarjetas(){
+let tarjetas = document.querySelectorAll('.section-card');
+let trigger = window.innerHeight * 0.85;
+tarjetas.forEach(function(tarjeta){
+if(tarjeta.getBoundingClientRect().top < trigger){
+tarjeta.classList.add('visible');
+}
+});
+}
+
+window.addEventListener('scroll',revelarTarjetas);
+window.addEventListener('load',revelarTarjetas);
+
+</script>
+
+</body>
+</html>
